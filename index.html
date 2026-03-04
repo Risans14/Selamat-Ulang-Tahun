@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy birthday · special day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef9f0 0%, #fff3e5 100%);
+            font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+            min-height: 100vh;
+            color: #3d352c;
+            line-height: 1.5;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ENHANCED BACKGROUND WITH ANIMATION */
+        .enhanced-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Animated gradient orbs */
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: orbFloat 25s infinite alternate ease-in-out;
+        }
+
+        .orb1 {
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 200, 150, 0.25);
+            top: -200px;
+            right: -200px;
+            animation-duration: 30s;
+        }
+
+        .orb2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(200, 160, 220, 0.15);
+            bottom: -150px;
+            left: -150px;
+            animation-duration: 35s;
+            animation-delay: -5s;
+        }
+
+        .orb3 {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 220, 180, 0.2);
+            top: 40%;
+            left: 30%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+
+        .orb4 {
+            width: 350px;
+            height: 350px;
+            background: rgba(180, 210, 240, 0.15);
+            bottom: 20%;
+            right: 20%;
+            animation-duration: 32s;
+            animation-delay: -15s;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 40px) scale(0.95); }
+            100% { transform: translate(20px, -20px) scale(1.05); }
+        }
+
+        /* Soft light streaks */
+        .light-streak {
+            position: absolute;
+            width: 200%;
+            height: 200px;
+            background: linear-gradient(90deg, transparent, rgba(255, 245, 225, 0.3), transparent);
+            transform: rotate(25deg);
+            animation: streakMove 15s infinite linear;
+            top: -50%;
+            left: -50%;
+        }
+
+        @keyframes streakMove {
+            0% { transform: rotate(25deg) translateX(-30%); }
+            100% { transform: rotate(25deg) translateX(30%); }
+        }
+
+        /* Floating hearts/bubbles */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .float-element {
+            position: absolute;
+            color: rgba(255, 200, 150, 0.2);
+            font-size: 3rem;
+            animation: floatAround 20s infinite ease-in-out;
+        }
+
+        .float1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .float2 { top: 70%; left: 90%; animation-delay: -5s; }
+        .float3 { top: 30%; left: 80%; animation-delay: -10s; }
+        .float4 { top: 80%; left: 15%; animation-delay: -15s; }
+        .float5 { top: 50%; left: 50%; animation-delay: -7s; }
+
+        @keyframes floatAround {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(10deg); }
+            50% { transform: translate(-20px, 40px) rotate(-5deg); }
+            75% { transform: translate(-30px, -20px) rotate(8deg); }
+        }
+
+        /* soft glowing particles background - keep original but overlay */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 215, 175, 0.25);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-30px) translateX(20px); }
+            50% { transform: translateY(20px) translateX(-20px); }
+            75% { transform: translateY(30px) translateX(30px); }
+        }
+
+        /* subtle pattern overlay */
+        .pattern-dots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(230, 180, 140, 0.15) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* decorative elements */
+        .flower-decoration {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            right: -50px;
+            top: -50px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 5;
+            transform: rotate(15deg);
+        }
+
+        .flower-decoration svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #d4a88c;
+            stroke-width: 1.5;
+        }
+
+        /* MUSIC PLAYER CONTROLS - NEW */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(255, 245, 235, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 60px;
+            border: 1px solid rgba(215, 175, 145, 0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-control:hover {
+            transform: scale(1.05);
+            background: rgba(255, 235, 220, 0.9);
+        }
+
+        .music-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #a77c60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .music-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            padding-right: 10px;
+            color: #5e4232;
+        }
+
+        .music-note-animation {
+            animation: musicWave 1.5s infinite ease-in-out;
+        }
+
+        @keyframes musicWave {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* header / hero */
+        .hero {
+            text-align: center;
+            margin: 2rem 0 4rem;
+            position: relative;
+        }
+
+        .pre-title {
+            font-size: 1.3rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #b28b70;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1 {
+            font-size: clamp(4rem, 12vw, 8rem);
+            font-weight: 400;
+            line-height: 1;
+            color: #5d4a3a;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 0 rgba(255,235,215,0.8);
+            letter-spacing: -2px;
+        }
+
+        .name-highlight {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            display: block;
+            font-style: italic;
+            color: #a76f4f;
+            margin-top: -0.2rem;
+            font-weight: 350;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: rgba(255, 245, 235, 0.7);
+            backdrop-filter: blur(5px);
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            border: 1px solid rgba(215, 175, 145, 0.3);
+            margin: 2rem 0 0;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(170, 130, 100, 0.1);
+        }
+
+        /* main message card */
+        .message-card {
+            background: rgba(255, 250, 240, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 3.5rem 3rem;
+            margin: 4rem 0 5rem;
+            box-shadow: 0 30px 50px -20px rgba(90, 65, 45, 0.2),
+                        0 0 0 1px rgba(255, 235, 215, 0.6) inset;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: "❦";
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 8rem;
+            opacity: 0.05;
+            color: #9b7a61;
+            font-family: serif;
+            transform: rotate(15deg);
+        }
+
+        .message-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .greeting {
+            font-size: 2.2rem;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #7e5f48;
+            border-left: 3px solid #dbbca5;
+            padding-left: 1.8rem;
+        }
+
+        .message-text {
+            font-size: 1.35rem;
+            font-weight: 350;
+            margin-bottom: 2rem;
+            color: #4f4137;
+            line-height: 1.8;
+        }
+
+        .message-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .signature {
+            font-size: 2rem;
+            font-style: italic;
+            margin-top: 2.5rem;
+            text-align: right;
+            color: #996f51;
+            border-bottom: 1px dashed #dabca5;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            float: right;
+        }
+
+        .signature small {
+            font-size: 1rem;
+            font-style: normal;
+            display: block;
+            color: #a3846d;
+        }
+
+        /* photo gallery / memories */
+        .memories-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 400;
+            margin: 5rem 0 2rem;
+            color: #5d4a3a;
+            position: relative;
+        }
+
+        .memories-title span {
+            background: rgba(255, 240, 225, 0.7);
+            padding: 0.3rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-style: italic;
+            font-size: 2.2rem;
+            border: 1px solid rgba(200, 165, 135, 0.3);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 5rem;
+        }
+
+        .photo-card {
+            background: rgba(255, 245, 235, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 36px;
+            padding: 1.5rem 1.2rem 1.8rem;
+            border: 1px solid rgba(255, 235, 215, 0.8);
+            transition: transform 0.3s ease, box-shadow 0.4s;
+            box-shadow: 0 10px 25px -10px rgba(100, 70, 50, 0.1);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -15px rgba(120, 80, 55, 0.2);
+            background: rgba(255, 250, 240, 0.8);
+        }
+
+        .photo-image {
+            width: 100%;
+            aspect-ratio: 1/1.1;
+            border-radius: 28px;
+            overflow: hidden;
+            margin-bottom: 1.3rem;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .photo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+
+        .photo-card:hover .photo-image img {
+            transform: scale(1.08);
+        }
+
+        .photo-caption {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            padding-left: 0.5rem;
+            color: #5d4a3a;
+        }
+
+        .photo-date {
+            font-size: 0.95rem;
+            color: #8a7665;
+            font-family: 'Inter', sans-serif;
+            padding-left: 0.5rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* wishlist / birthday cards */
+        .wishes-section {
+            margin: 5rem 0;
+        }
+
+        .wish-cards {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .wish-item {
+            flex: 1 1 240px;
+            background: rgba(250, 240, 230, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 2.5rem 1.8rem;
+            text-align: center;
+            border: 1px solid rgba(230, 200, 175, 0.5);
+            transition: all 0.3s;
+        }
+
+        .wish-item:hover {
+            background: rgba(255, 245, 230, 0.9);
+            border-color: #dbb99e;
+        }
+
+        .wish-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
+            filter: drop-shadow(2px 4px 6px rgba(150, 110, 80, 0.2));
+        }
+
+        .wish-item h3 {
+            font-size: 1.9rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            color: #6a4f3b;
+        }
+
+        .wish-item p {
+            color: #7b6453;
+            font-weight: 350;
+        }
+
+        /* interactive birthday message */
+        .birthday-music-note {
+            text-align: center;
+            margin: 6rem 0 2rem;
+        }
+
+        .btn-special {
+            background: transparent;
+            border: 1.5px solid #a77c60;
+            color: #5e4232;
+            padding: 1.2rem 3.5rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 350;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            background: rgba(255, 240, 225, 0.3);
+            box-shadow: 0 5px 15px rgba(150, 110, 80, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .btn-special:hover {
+            background: #a77c60;
+            color: #fef7ed;
+            border-color: #a77c60;
+            box-shadow: 0 15px 25px -8px #a77c60;
+            transform: scale(0.98);
+        }
+
+        #surpriseMessage {
+            max-width: 500px;
+            margin: 1rem auto 3rem;
+            padding: 1.5rem;
+            background: rgba(255, 240, 225, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.5s;
+            border: 1px solid #efd5c0;
+        }
+
+        #surpriseMessage.show {
+            opacity: 1;
+        }
+
+        /* birthday video section */
+        .birthday-video {
+            margin: 5rem 0;
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 30px 50px -20px rgba(90, 65, 45, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            aspect-ratio: 16/9;
+            background: #d4b8a5;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-caption {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-top: 1.5rem;
+            color: #7e5f48;
+        }
+
+        /* photo strip */
+        .photo-strip {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+
+        .strip-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .strip-image:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .strip-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 6rem;
+            padding: 2rem 0 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(170, 135, 110, 0.25);
+            font-size: 1.1rem;
+            color: #947c68;
+            font-style: italic;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note span {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-style: normal;
+        }
+
+        /* floating candles (tiny decor) */
+        .floating-candle {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #f9d9a0;
+            border-radius: 50%;
+            filter: blur(6px);
+            opacity: 0.4;
+            animation: flicker 4s infinite alternate;
+            z-index: 20;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 0.6; transform: scale(1.5); }
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            .message-card {
+                padding: 2rem 1.5rem;
+            }
+            .greeting {
+                font-size: 1.8rem;
+            }
+            h1 {
+                font-size: clamp(3rem, 10vw, 5rem);
+            }
+            .photo-strip {
+                gap: 0.5rem;
+            }
+            .strip-image {
+                width: 80px;
+                height: 80px;
+            }
+            .music-control {
+                bottom: 15px;
+                right: 15px;
+                padding: 8px;
+            }
+            .music-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            .music-text {
+                display: none;
+            }
+        }
+    </style>
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:opsz,wght@14..32,300;14..32,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ENHANCED BACKGROUND ANIMATIONS -->
+    <div class="enhanced-bg">
+        <div class="gradient-orb orb1"></div>
+        <div class="gradient-orb orb2"></div>
+        <div class="gradient-orb orb3"></div>
+        <div class="gradient-orb orb4"></div>
+        <div class="light-streak"></div>
+        <div class="floating-elements">
+            <div class="float-element float1">✦</div>
+            <div class="float-element float2">✧</div>
+            <div class="float-element float3">❀</div>
+            <div class="float-element float4">🌸</div>
+            <div class="float-element float5">✨</div>
+        </div>
+    </div>
+
+    <!-- background particles (keep original) -->
+    <div class="particles">
+        <div class="particle" style="width: 400px; height: 400px; top: -100px; left: -100px; background: rgba(255, 200, 160, 0.2);"></div>
+        <div class="particle" style="width: 500px; height: 500px; bottom: -150px; right: -100px; background: rgba(210, 170, 140, 0.18);"></div>
+        <div class="particle" style="width: 300px; height: 300px; top: 40%; left: 20%; background: rgba(240, 190, 150, 0.15);"></div>
+        <div class="particle" style="width: 250px; height: 250px; bottom: 20%; right: 15%; background: rgba(225, 175, 135, 0.12);"></div>
+    </div>
+    <div class="pattern-dots"></div>
+
+    <!-- decorative flower -->
+    <div class="flower-decoration">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100,30 Q120,20 140,30 Q160,40 150,65 Q140,90 115,90 Q100,95 85,90 Q60,90 50,65 Q40,40 60,30 Q80,20 100,30" fill="none" stroke="#dbb99e" stroke-width="1.2"/>
+            <path d="M100,60 Q115,60 120,75 Q125,90 110,100 Q100,110 90,100 Q75,90 80,75 Q85,60 100,60" fill="none" stroke="#dbb99e" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <!-- tiny floating candles (random) -->
+    <div class="floating-candle" style="top: 15%; left: 8%;"></div>
+    <div class="floating-candle" style="top: 70%; left: 85%;"></div>
+    <div class="floating-candle" style="top: 50%; left: 12%;"></div>
+    <div class="floating-candle" style="top: 85%; left: 20%;"></div>
+    <div class="floating-candle" style="top: 30%; left: 40%;"></div>
+    <div class="floating-candle" style="top: 60%; left: 60%;"></div>
+
+    <!-- AUDIO PLAYER - BACKSOUND -->
+    <audio id="birthdaySong" loop>
+        <source src="TULUS - Monokrom (Official Music Video).mp3" type="audio/mpeg">
+        <!-- Fallback: Jika file tidak bisa diputar, gunakan link cadangan -->
+        <source src="https://actions.google.com/sounds/v1/crowds_and_events/birthday_cake_happy_birthday.ogg" type="audio/ogg">
+        Browser kamu tidak mendukung audio.
+    </audio>
+
+    <!-- MUSIC CONTROL BUTTON -->
+    <div class="music-control" id="musicControl">
+        <div class="music-icon" id="musicIcon">♪</div>
+        <div class="music-text" id="musicText">Putar Musik</div>
+    </div>
+
+    <div class="container">
+        <!-- hero section -->
+        <div class="hero">
+            <div class="pre-title">✨ selamat ulang tahun ✨</div>
+            <h1>
+                special day
+                <span class="name-highlight">untuk Kamu Shafa Afganissa</span>
+            </h1>
+            <div class="date-badge">
+                ❀ 5 Maret 2026 ❀
+            </div>
+        </div>
+
+        <!-- main birthday message card -->
+        <div class="message-card">
+            <div class="message-content">
+                <div class="greeting">
+                    Untukmu Tercinta,
+                </div>
+                <div class="message-text">
+                    <p>Di hari istimewa ini, aku ingin kamu tahu betapa berharganya dirimu. Setiap tawa yang kita bagi, setiap cerita yang kita rajut, adalah warna yang melukis hari-hariku.</p>
+                    <p>Semoga di usia yang baru ini, kamu dikelilingi oleh kebahagiaan, cinta, dan kehangatan. Semoga mimpi-mimpimu semakin dekat, dan semoga senyummu tak pernah pudar.</p>
+                    <p>Terima kasih telah menjadi bagian dari hidupku. Kamu adalah hadiah terindah.</p>
+                </div>
+                <div class="signature">
+                    Dengan cinta, <br>✨
+                    <small>Dari aku yang selalu mendoakan</small>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+
+        <!-- photo strip / instagram-like memories -->
+        <div class="photo-strip">
+            <div class="strip-image">
+                <img src="shafa2.jpeg" alt="memory 1">
+            </div>
+            <div class="strip-image">
+                <img src="shafa3.jpeg" alt="memory 2">
+            </div>
+            <div class="strip-image">
+                <img src="shafa5.jpeg" alt="memory 3">
+            </div>
+            <div class="strip-image">
+                <img src="shafa4.jpeg" alt="memory 4">
+            </div>
+            <div class="strip-image">
+                <img src="shafa6.jpeg" alt="memory 5">
+            </div>
+        </div>
+
+        <!-- gallery / memories section -->
+        <div class="memories-title">
+            <span>❀ kenangan manis ❀</span>
+        </div>
+
+        <div class="photo-grid">
+            <!-- photo 1 -->
+            <div class="photo-card">
+                <div class="photo-image">
+                    <img src="shafa2.jpeg" alt="Kamu yang paling manis">
+                </div>
+                <div class="photo-caption">Kamu yang paling manis</div>
+                <div class="photo-date">Mwhehehe</div>
+            </div>
+            <!-- photo 2 -->
+            <div class="photo-card">
+                <div class="photo-image">
+                    <img src="shafa5.jpeg" alt="Kamu yang paling cantik">
+                </div>
+                <div class="photo-caption">Kamu yang paling cantik</div>
+                <div class="photo-date">Affah iyah? hehe</div>
+            </div>
+            <!-- photo 3 -->
+            <div class="photo-card">
+                <div class="photo-image">
+                    <img src="shafa4.jpeg" alt="Selamat Ulang tahun">
+                </div>
+                <div class="photo-caption">Selamat Ulang tahun yah</div>
+                <div class="photo-date"> <3 </div>
+            </div>
+            <!-- photo 4 -->
+            <div class="photo-card">
+                <div class="photo-image">
+                    <img src="shafa6.jpeg" alt="Imup">
+                </div>
+                <div class="photo-caption">Imup</div>
+                <div class="photo-date">hehehehe</div>
+            </div>
+        </div>
+
+        <!-- birthday wishes / doa dan harapan -->
+        <div class="wishes-section">
+            <div class="memories-title">
+                <span>🌸 doa & harapan 🌸</span>
+            </div>
+            <div class="wish-cards">
+                <div class="wish-item">
+                    <div class="wish-icon">🕯️</div>
+                    <h3>kebahagiaan</h3>
+                    <p>Semoga setiap harimu dipenuhi tawa dan hal-hal manis.</p>
+                </div>
+                <div class="wish-item">
+                    <div class="wish-icon">✨</div>
+                    <h3>mimpi</h3>
+                    <p>Semoga semua impianmu satu per satu menjadi nyata.</p>
+                </div>
+                <div class="wish-item">
+                    <div class="wish-icon">💫</div>
+                    <h3>cinta</h3>
+                    <p>Semoga kamu selalu dikelilingi oleh orang-orang yang menyayangimu.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- birthday video section -->
+        <div class="birthday-video">
+            <div class="memories-title">
+                <span>🎬 video spesial 🎬</span>
+            </div>
+            <div class="video-container">
+                <iframe src="Hindia - everything u are - (720p).mp4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="video-caption">
+                "Sebuah video spesial untuk hari istimewamu"
+            </div>
+        </div>
+
+        <!-- interactive birthday surprise button -->
+        <div class="birthday-music-note">
+            <button class="btn-special" id="surpriseBtn">✨ buka kejutan kecil ✨</button>
+            <div id="surpriseMessage">
+                🎂 Hari ini adalah hari yang indah karena kamu lahir! <br>
+                Selamat ulang tahun, semoga panjang umur dan sehat selalu. 🎉
+                <br><br>
+                <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="kue ulang tahun" style="width: 100px; height: 100px; border-radius: 50%; margin-top: 1rem; border: 3px solid white;">
+            </div>
+        </div>
+
+        <!-- footer dengan quotes -->
+        <div class="footer-note">
+            <span>"another year of being amazing"</span>
+            <span>✦</span>
+            <span>with love, always</span>
+        </div>
+    </div>
+
+    <!-- script untuk audio dan kejutan -->
+    <script>
+        (function() {
+            // AUDIO CONTROLS
+            const audio = document.getElementById('birthdaySong');
+            const musicControl = document.getElementById('musicControl');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicText = document.getElementById('musicText');
+            
+            let isPlaying = false;
+            
+            // Coba autoplay (mungkin diblokir browser)
+            audio.volume = 1.0; // Set volume 100%
+            
+            // Fungsi untuk toggle play/pause
+            function toggleMusic() {
+                if (isPlaying) {
+                    audio.pause();
+                    musicIcon.innerHTML = '♪';
+                    musicText.innerHTML = 'Putar Musik';
+                    musicIcon.style.animation = 'none';
+                } else {
+                    // Play dengan promise untuk handle autoplay block
+                    audio.play().then(() => {
+                        console.log('Audio diputar');
+                    }).catch(error => {
+                        console.log('Autoplay diblokir browser: ', error);
+                        // Tampilkan pesan bahwa perlu interaksi
+                        musicText.innerHTML = 'Klik untuk putar';
+                    });
+                    
+                    musicIcon.innerHTML = '♫';
+                    musicText.innerHTML = 'Hentikan Musik';
+                    musicIcon.style.animation = 'musicWave 1.5s infinite ease-in-out';
+                }
+                isPlaying = !isPlaying;
+            }
+            
+            // Event listener untuk tombol musik
+            musicControl.addEventListener('click', toggleMusic);
+            
+            // Coba autoplay saat halaman dimuat (biasanya diblokir browser)
+            document.addEventListener('DOMContentLoaded', function() {
+                // Browser modern block autoplay tanpa interaksi
+                // Tapi kita coba tetap, dan user bisa klik tombol
+                audio.volume = 0.3;
+            });
+
+            // SURPRISE BUTTON
+            const btn = document.getElementById('surpriseBtn');
+            const msg = document.getElementById('surpriseMessage');
+
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    msg.classList.toggle('show');
+                    
+                    // tambahan efek kecil
+                    if (msg.classList.contains('show')) {
+                        // membuat beberapa gelembung semangat
+                        for (let i = 0; i < 8; i++) {
+                            setTimeout(() => {
+                                const sparkle = document.createElement('span');
+                                const emojis = ['🎈', '✨', '🎂', '🎉', '🎊', '💖', '🌸', '⭐'];
+                                sparkle.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                                sparkle.style.position = 'absolute';
+                                sparkle.style.left = Math.random() * 80 + 10 + '%';
+                                sparkle.style.top = Math.random() * 80 + 10 + '%';
+                                sparkle.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+                                sparkle.style.pointerEvents = 'none';
+                                sparkle.style.opacity = '0.8';
+                                sparkle.style.transform = 'rotate(' + (Math.random()*20) + 'deg)';
+                                sparkle.style.transition = 'all 1.2s';
+                                sparkle.style.zIndex = '1000';
+                                sparkle.style.filter = 'drop-shadow(0 0 5px gold)';
+                                document.body.appendChild(sparkle);
+                                
+                                setTimeout(() => {
+                                    sparkle.style.opacity = '0';
+                                    sparkle.style.transform = `translateY(-60px) scale(1.8) rotate(${Math.random()*30}deg)`;
+                                }, 50);
+                                
+                                setTimeout(() => {
+                                    sparkle.remove();
+                                }, 1200);
+                            }, i * 150);
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
