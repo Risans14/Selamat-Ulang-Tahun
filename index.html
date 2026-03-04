@@ -199,7 +199,7 @@
             stroke-width: 1.5;
         }
 
-        /* MUSIC PLAYER CONTROLS - NEW */
+        /* MUSIC PLAYER CONTROLS - ENHANCED FOR AUTOPLAY */
         .music-control {
             position: fixed;
             bottom: 30px;
@@ -233,6 +233,7 @@
             justify-content: center;
             color: white;
             font-size: 1.3rem;
+            animation: pulse 2s infinite;
         }
 
         .music-text {
@@ -249,6 +250,54 @@
         @keyframes musicWave {
             0%, 100% { transform: scale(1); opacity: 0.7; }
             50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(167, 124, 96, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(167, 124, 96, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(167, 124, 96, 0); }
+        }
+
+        /* AUTOPLAY NOTIFICATION */
+        .autoplay-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 245, 235, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(215, 175, 145, 0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #5e4232;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(-100px);
+            transition: transform 0.5s ease;
+        }
+
+        .autoplay-notification.show {
+            transform: translateY(0);
+        }
+
+        .autoplay-notification button {
+            background: #a77c60;
+            border: none;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .autoplay-notification button:hover {
+            background: #8b6349;
         }
 
         /* header / hero */
@@ -729,18 +778,28 @@
     <div class="floating-candle" style="top: 30%; left: 40%;"></div>
     <div class="floating-candle" style="top: 60%; left: 60%;"></div>
 
-    <!-- AUDIO PLAYER - BACKSOUND -->
-    <audio id="birthdaySong" loop>
+    <!-- AUTOPLAY NOTIFICATION (akan muncul jika autoplay diblokir) -->
+    <div class="autoplay-notification" id="autoplayNotification">
+        <span>🎵 Klik untuk memutar musik</span>
+        <button id="enableMusicBtn">Putar Musik</button>
+    </div>
+
+    <!-- AUDIO PLAYER - BACKSOUND DENGAN AUTOPLAY -->
+    <audio id="birthdaySong" loop autoplay playsinline>
         <source src="TULUS - Monokrom (Official Music Video).mp3" type="audio/mpeg">
-        <!-- Fallback: Jika file tidak bisa diputar, gunakan link cadangan -->
+        <!-- Fallback online jika file lokal tidak ada -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
         <source src="https://actions.google.com/sounds/v1/crowds_and_events/birthday_cake_happy_birthday.ogg" type="audio/ogg">
         Browser kamu tidak mendukung audio.
     </audio>
 
+    <!-- AUDIO UNTUK AUTOPLAY ALTERNATIVE (hidden) -->
+    <iframe src="silent-autoplay.html" style="display:none" id="autoplayIframe"></iframe>
+
     <!-- MUSIC CONTROL BUTTON -->
     <div class="music-control" id="musicControl">
         <div class="music-icon" id="musicIcon">♪</div>
-        <div class="music-text" id="musicText">Putar Musik</div>
+        <div class="music-text" id="musicText">Hentikan Musik</div>
     </div>
 
     <div class="container">
@@ -864,7 +923,10 @@
                 <span>🎬 video spesial 🎬</span>
             </div>
             <div class="video-container">
-                <iframe src="Hindia - everything u are - (720p).mp4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <video width="100%" height="100%" controls>
+                    <source src="Hindia - everything u are - (720p).mp4" type="video/mp4">
+                    Browser kamu tidak mendukung video.
+                </video>
             </div>
             <div class="video-caption">
                 "Sebuah video spesial untuk hari istimewamu"
@@ -890,19 +952,22 @@
         </div>
     </div>
 
-    <!-- script untuk audio dan kejutan -->
+    <!-- script untuk audio autoplay dan kejutan -->
     <script>
         (function() {
-            // AUDIO CONTROLS
+            // AUDIO CONTROLS WITH AUTOPLAY
             const audio = document.getElementById('birthdaySong');
             const musicControl = document.getElementById('musicControl');
             const musicIcon = document.getElementById('musicIcon');
             const musicText = document.getElementById('musicText');
+            const autoplayNotification = document.getElementById('autoplayNotification');
+            const enableMusicBtn = document.getElementById('enableMusicBtn');
             
-            let isPlaying = false;
+            let isPlaying = true; // Asumsi autoplay berhasil
+            let autoplayBlocked = false;
             
-            // Coba autoplay (mungkin diblokir browser)
-            audio.volume = 1.0; // Set volume 100%
+            // Set volume
+            audio.volume = 1.0; // Volume 40% agar tidak terlalu keras
             
             // Fungsi untuk toggle play/pause
             function toggleMusic() {
@@ -912,18 +977,15 @@
                     musicText.innerHTML = 'Putar Musik';
                     musicIcon.style.animation = 'none';
                 } else {
-                    // Play dengan promise untuk handle autoplay block
                     audio.play().then(() => {
                         console.log('Audio diputar');
+                        musicIcon.style.animation = 'musicWave 1.5s infinite ease-in-out';
                     }).catch(error => {
-                        console.log('Autoplay diblokir browser: ', error);
-                        // Tampilkan pesan bahwa perlu interaksi
-                        musicText.innerHTML = 'Klik untuk putar';
+                        console.log('Gagal memutar: ', error);
                     });
                     
                     musicIcon.innerHTML = '♫';
                     musicText.innerHTML = 'Hentikan Musik';
-                    musicIcon.style.animation = 'musicWave 1.5s infinite ease-in-out';
                 }
                 isPlaying = !isPlaying;
             }
@@ -931,14 +993,83 @@
             // Event listener untuk tombol musik
             musicControl.addEventListener('click', toggleMusic);
             
-            // Coba autoplay saat halaman dimuat (biasanya diblokir browser)
+            // TRY AUTOPLAY WITH MULTIPLE METHODS
+            function tryAutoplay() {
+                // Method 1: Langsung play dengan Promise
+                audio.play().then(() => {
+                    console.log('Autoplay berhasil!');
+                    musicIcon.innerHTML = '♫';
+                    musicText.innerHTML = 'Hentikan Musik';
+                    musicIcon.style.animation = 'musicWave 1.5s infinite ease-in-out';
+                    isPlaying = true;
+                    autoplayNotification.classList.remove('show');
+                }).catch(error => {
+                    console.log('Autoplak diblokir browser: ', error);
+                    autoplayBlocked = true;
+                    isPlaying = false;
+                    musicIcon.innerHTML = '♪';
+                    musicText.innerHTML = 'Putar Musik';
+                    musicIcon.style.animation = 'none';
+                    
+                    // Tampilkan notifikasi
+                    setTimeout(() => {
+                        autoplayNotification.classList.add('show');
+                    }, 1000);
+                    
+                    // Method 2: Coba play setelah user berinteraksi dengan halaman
+                    document.body.addEventListener('click', function playOnFirstClick() {
+                        audio.play().then(() => {
+                            console.log('Autoplay berhasil setelah klik');
+                            musicIcon.innerHTML = '♫';
+                            musicText.innerHTML = 'Hentikan Musik';
+                            musicIcon.style.animation = 'musicWave 1.5s infinite ease-in-out';
+                            isPlaying = true;
+                            autoplayNotification.classList.remove('show');
+                        }).catch(e => console.log('Still blocked:', e));
+                        
+                        document.body.removeEventListener('click', playOnFirstClick);
+                    }, { once: true });
+                });
+            }
+            
+            // Method 3: Gunakan iframe untuk autoplak (workaround untuk beberapa browser)
+            const iframe = document.getElementById('autoplayIframe');
+            if (iframe) {
+                // Buat audio context untuk iOS
+                try {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    const audioCtx = new AudioContext();
+                    
+                    if (audioCtx.state === 'suspended') {
+                        document.body.addEventListener('click', () => {
+                            audioCtx.resume().then(() => {
+                                console.log('AudioContext resumed');
+                                audio.play().catch(e => console.log('Play failed'));
+                            });
+                        }, { once: true });
+                    }
+                } catch (e) {
+                    console.log('Web Audio API not supported');
+                }
+            }
+            
+            // Mulai autoplay setelah halaman dimuat
             document.addEventListener('DOMContentLoaded', function() {
-                // Browser modern block autoplay tanpa interaksi
-                // Tapi kita coba tetap, dan user bisa klik tombol
-                audio.volume = 0.3;
+                setTimeout(tryAutoplay, 500); // Delay 500ms
+            });
+            
+            // Tombol enable musik di notifikasi
+            enableMusicBtn.addEventListener('click', function() {
+                audio.play().then(() => {
+                    musicIcon.innerHTML = '♫';
+                    musicText.innerHTML = 'Hentikan Musik';
+                    musicIcon.style.animation = 'musicWave 1.5s infinite ease-in-out';
+                    isPlaying = true;
+                    autoplayNotification.classList.remove('show');
+                }).catch(e => console.log('Still failed:', e));
             });
 
-            // SURPRISE BUTTON
+            // SURPRISE BUTTON (ditingkatkan)
             const btn = document.getElementById('surpriseBtn');
             const msg = document.getElementById('surpriseMessage');
 
@@ -949,32 +1080,33 @@
                     // tambahan efek kecil
                     if (msg.classList.contains('show')) {
                         // membuat beberapa gelembung semangat
-                        for (let i = 0; i < 8; i++) {
+                        for (let i = 0; i < 12; i++) {
                             setTimeout(() => {
                                 const sparkle = document.createElement('span');
-                                const emojis = ['🎈', '✨', '🎂', '🎉', '🎊', '💖', '🌸', '⭐'];
+                                const emojis = ['🎈', '✨', '🎂', '🎉', '🎊', '💖', '🌸', '⭐', '🎵', '🎶', '💫', '🕯️'];
                                 sparkle.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
                                 sparkle.style.position = 'absolute';
-                                sparkle.style.left = Math.random() * 80 + 10 + '%';
-                                sparkle.style.top = Math.random() * 80 + 10 + '%';
-                                sparkle.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+                                sparkle.style.left = Math.random() * 90 + 5 + '%';
+                                sparkle.style.top = Math.random() * 90 + 5 + '%';
+                                sparkle.style.fontSize = (Math.random() * 2.5 + 1.5) + 'rem';
                                 sparkle.style.pointerEvents = 'none';
-                                sparkle.style.opacity = '0.8';
-                                sparkle.style.transform = 'rotate(' + (Math.random()*20) + 'deg)';
-                                sparkle.style.transition = 'all 1.2s';
+                                sparkle.style.opacity = '0.9';
+                                sparkle.style.transform = 'rotate(' + (Math.random()*30) + 'deg)';
+                                sparkle.style.transition = 'all 1.5s';
                                 sparkle.style.zIndex = '1000';
-                                sparkle.style.filter = 'drop-shadow(0 0 5px gold)';
+                                sparkle.style.filter = 'drop-shadow(0 0 8px gold)';
+                                sparkle.style.textShadow = '0 0 10px rgba(255,215,0,0.5)';
                                 document.body.appendChild(sparkle);
                                 
                                 setTimeout(() => {
                                     sparkle.style.opacity = '0';
-                                    sparkle.style.transform = `translateY(-60px) scale(1.8) rotate(${Math.random()*30}deg)`;
+                                    sparkle.style.transform = `translateY(-80px) scale(2) rotate(${Math.random()*45}deg)`;
                                 }, 50);
                                 
                                 setTimeout(() => {
                                     sparkle.remove();
-                                }, 1200);
-                            }, i * 150);
+                                }, 1500);
+                            }, i * 120);
                         }
                     }
                 });
